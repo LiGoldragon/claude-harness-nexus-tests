@@ -1,5 +1,46 @@
 # Upgrades
 
+## 0.2.0 — the repin of 82n3: the tests of claude-harness-nexus 1.2.0 (Ethos Zero 52.0.1, Signal 18, Nexus 0.18, Translator 0.14.1, Capsule 1.3.1)
+
+**Move all peers together; a 1.1.8 peer does not greet.** The greetings move
+(the Claude Harness Nexus 1.2.0's own, and the Capsule as it greets it):
+
+| Greeting | 0.1.6 (Claude 1.1.8) | 0.2.0 (Claude 1.2.0) |
+|---|---|---|
+| public socket | `7020226852824623144` | `6725063809296361532` |
+| meta socket | `8580158156383025873` | `6180509897925633680` |
+| the Capsule, as the Nexus greets it | `3201765465725208255` | `1933157206963538476` (Capsule 1.3.1) |
+
+The Matrix file's shape does not move: no subversion is cut, and the
+scenarios of `tests/matrix_file.rs` are as they were. The predecessors'
+greetings are refused by 1.2.0; this repository keeps no list of refused
+predecessors, so none is added.
+
+- `tests/contract.rs`: the per-file `DIGEST` reads are gone. A greeting is read
+  as `<X as Greeting>::GREETING` and a type's own digest as
+  `<X as Contracted>::CONTRACT_DIGEST`; `Greeting` is imported beside
+  `Contracted`. The pinned greetings above are updated. The scenario on what
+  the public contract covers now pins the `Input`'s own digest (base
+  `4511239700451756163`, composed with the digests of the harness's, the
+  Loom's and the Capsule's types it names) and the greeting as the `Input`'s
+  digest composed with the `Output`'s, for the public and the meta signal.
+  A refused peer is told the current greeting.
+- `tests/daemon.rs`: the emission's request `Follow_Data` is `Follow`. The
+  scripted Capsule on a socket reads the greeting through `signal::Greeting`,
+  imported as `GreetingTrait` because the module's own `enum Greeting`
+  (`Settled`, `Refused`) would collide with it.
+- **Pins.** Claude Harness: the rev of its four crates is `9840ec9`
+  (claude-harness-nexus 1.2.0, on its `notion-harness` branch), was `f5c8b02`.
+  signal 18.0.0 (`1ba7c85`), nexus 0.18.0 and nexus-exchange, nexus-serving
+  (`b066d9d`), translator root `6c878ba`, and translator-contract 0.7.0 and
+  translator-serving 0.15.2 together at `ff0629a`; harness-nexus-library 1.1.0
+  (`66a018e`); capsule-contract 1.3.1 (`f779ba5`); `loom` from
+  signal-message-nexus `865d0e4` (loom 1.3.0, message 0.2.0), in place of
+  message-nexus `78a777c`; datom-codec unchanged. ethos-zero 52.0.1
+  (`ffd49c2`) enters the lock through the pinned crates; the repository names
+  it nowhere. `Cargo.lock` and `Cargo.nix` are regenerated, and the flake's
+  description names 1.2.0.
+
 ## 0.1.6 — a revision: the tests ready for claude-harness-nexus 1.1.8 (Capsule 1.2.5, message-nexus 78a777c (Message Nexus 0.2.0; message 0.1.0, loom 1.2.0))
 
 **Nothing moves together** but the code under test, claude-harness-nexus

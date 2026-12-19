@@ -51,8 +51,8 @@ checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
 
 [[package]]
 name = "capsule-contract"
-version = "1.2.5"
-source = "git+https://github.com/LiGoldragon/capsule-nexus?rev=e536d5da838f36237e008fcb1711781c2ae73c99#e536d5da838f36237e008fcb1711781c2ae73c99"
+version = "1.3.1"
+source = "git+https://github.com/LiGoldragon/capsule-nexus?rev=f779ba59ffbd5e92edcc5f9bbaa074aa75741685#f779ba59ffbd5e92edcc5f9bbaa074aa75741685"
 dependencies = [
  "datom-codec",
  "harness-nexus-library",
@@ -78,8 +78,8 @@ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
 
 [[package]]
 name = "claude-harness-contract"
-version = "1.1.8"
-source = "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=f5c8b02ad62f2d42460adcd1c0e2cd34de0429c0#f5c8b02ad62f2d42460adcd1c0e2cd34de0429c0"
+version = "1.2.0"
+source = "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=9840ec9b6101561812ceeb056b7828bd375f9f1d#9840ec9b6101561812ceeb056b7828bd375f9f1d"
 dependencies = [
  "capsule-contract",
  "datom-codec",
@@ -101,8 +101,8 @@ dependencies = [
 
 [[package]]
 name = "claude-harness-nexus"
-version = "1.1.8"
-source = "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=f5c8b02ad62f2d42460adcd1c0e2cd34de0429c0#f5c8b02ad62f2d42460adcd1c0e2cd34de0429c0"
+version = "1.2.0"
+source = "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=9840ec9b6101561812ceeb056b7828bd375f9f1d#9840ec9b6101561812ceeb056b7828bd375f9f1d"
 dependencies = [
  "capsule-contract",
  "claude-harness-contract",
@@ -122,7 +122,7 @@ dependencies = [
 
 [[package]]
 name = "claude-harness-nexus-tests"
-version = "0.1.6"
+version = "0.2.0"
 dependencies = [
  "capsule-contract",
  "claude-harness-contract",
@@ -146,8 +146,8 @@ dependencies = [
 
 [[package]]
 name = "claude-harness-nexus-translator"
-version = "1.1.8"
-source = "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=f5c8b02ad62f2d42460adcd1c0e2cd34de0429c0#f5c8b02ad62f2d42460adcd1c0e2cd34de0429c0"
+version = "1.2.0"
+source = "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=9840ec9b6101561812ceeb056b7828bd375f9f1d#9840ec9b6101561812ceeb056b7828bd375f9f1d"
 dependencies = [
  "claude-harness-contract",
  "claude-harness-nexus-wire",
@@ -160,8 +160,8 @@ dependencies = [
 
 [[package]]
 name = "claude-harness-nexus-wire"
-version = "1.1.8"
-source = "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=f5c8b02ad62f2d42460adcd1c0e2cd34de0429c0#f5c8b02ad62f2d42460adcd1c0e2cd34de0429c0"
+version = "1.2.0"
+source = "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=9840ec9b6101561812ceeb056b7828bd375f9f1d#9840ec9b6101561812ceeb056b7828bd375f9f1d"
 dependencies = [
  "capsule-contract",
  "claude-harness-contract",
@@ -211,8 +211,8 @@ dependencies = [
 
 [[package]]
 name = "ethos-zero"
-version = "41.0.0"
-source = "git+https://github.com/LiGoldragon/ethos-zero?rev=ab7a180db70193a0e6cd0a6e4467b49aab977e74#ab7a180db70193a0e6cd0a6e4467b49aab977e74"
+version = "52.0.1"
+source = "git+https://github.com/LiGoldragon/ethos-zero?rev=ffd49c26c51d53ac1fd7d0cab50c383ac4ac3405#ffd49c26c51d53ac1fd7d0cab50c383ac4ac3405"
 dependencies = [
  "datom-codec",
  "fnv",
@@ -300,8 +300,8 @@ dependencies = [
 
 [[package]]
 name = "harness-nexus-library"
-version = "1.0.2"
-source = "git+https://github.com/LiGoldragon/harness-nexus-library?rev=1baa0d911f8ce018edc860c225a91ca54b4902e9#1baa0d911f8ce018edc860c225a91ca54b4902e9"
+version = "1.1.0"
+source = "git+https://github.com/LiGoldragon/harness-nexus-library?rev=66a018e340014b9675fe640ac731211a24465910#66a018e340014b9675fe640ac731211a24465910"
 dependencies = [
  "datom-codec",
  "protos",
@@ -362,8 +362,8 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "loom"
-version = "1.2.0"
-source = "git+https://github.com/LiGoldragon/message-nexus?rev=78a777cc4d7981faf47106f9f1096bc22d6ca41f#78a777cc4d7981faf47106f9f1096bc22d6ca41f"
+version = "1.3.0"
+source = "git+https://github.com/LiGoldragon/signal-message-nexus?rev=865d0e4fa0cec37f70fd3cfc51a65133cce329dc#865d0e4fa0cec37f70fd3cfc51a65133cce329dc"
 dependencies = [
  "datom-codec",
  "protos",
@@ -388,8 +388,8 @@ dependencies = [
 
 [[package]]
 name = "message"
-version = "0.1.0"
-source = "git+https://github.com/LiGoldragon/message-nexus?rev=78a777cc4d7981faf47106f9f1096bc22d6ca41f#78a777cc4d7981faf47106f9f1096bc22d6ca41f"
+version = "0.2.0"
+source = "git+https://github.com/LiGoldragon/signal-message-nexus?rev=865d0e4fa0cec37f70fd3cfc51a65133cce329dc#865d0e4fa0cec37f70fd3cfc51a65133cce329dc"
 dependencies = [
  "datom-codec",
  "loom",
@@ -433,8 +433,8 @@ dependencies = [
 
 [[package]]
 name = "nexus"
-version = "0.17.0"
-source = "git+https://github.com/LiGoldragon/nexus?rev=7708f8fd1e6dbea514946018f1b471e186bc4ab0#7708f8fd1e6dbea514946018f1b471e186bc4ab0"
+version = "0.18.0"
+source = "git+https://github.com/LiGoldragon/nexus?rev=b066d9d26f75058f3d38c198036e53c1d1d20a2b#b066d9d26f75058f3d38c198036e53c1d1d20a2b"
 dependencies = [
  "datom-codec",
  "ethos-zero",
@@ -448,8 +448,8 @@ dependencies = [
 
 [[package]]
 name = "nexus-exchange"
-version = "0.11.0"
-source = "git+https://github.com/LiGoldragon/nexus?rev=7708f8fd1e6dbea514946018f1b471e186bc4ab0#7708f8fd1e6dbea514946018f1b471e186bc4ab0"
+version = "0.12.0"
+source = "git+https://github.com/LiGoldragon/nexus?rev=b066d9d26f75058f3d38c198036e53c1d1d20a2b#b066d9d26f75058f3d38c198036e53c1d1d20a2b"
 dependencies = [
  "datom-codec",
  "protos",
@@ -460,8 +460,8 @@ dependencies = [
 
 [[package]]
 name = "nexus-querying"
-version = "0.11.0"
-source = "git+https://github.com/LiGoldragon/nexus?rev=7708f8fd1e6dbea514946018f1b471e186bc4ab0#7708f8fd1e6dbea514946018f1b471e186bc4ab0"
+version = "0.12.0"
+source = "git+https://github.com/LiGoldragon/nexus?rev=b066d9d26f75058f3d38c198036e53c1d1d20a2b#b066d9d26f75058f3d38c198036e53c1d1d20a2b"
 dependencies = [
  "nexus-exchange",
  "rkyv",
@@ -470,8 +470,8 @@ dependencies = [
 
 [[package]]
 name = "nexus-serving"
-version = "0.12.0"
-source = "git+https://github.com/LiGoldragon/nexus?rev=7708f8fd1e6dbea514946018f1b471e186bc4ab0#7708f8fd1e6dbea514946018f1b471e186bc4ab0"
+version = "0.13.0"
+source = "git+https://github.com/LiGoldragon/nexus?rev=b066d9d26f75058f3d38c198036e53c1d1d20a2b#b066d9d26f75058f3d38c198036e53c1d1d20a2b"
 dependencies = [
  "futures-channel",
  "futures-util",
@@ -677,8 +677,8 @@ dependencies = [
 
 [[package]]
 name = "signal"
-version = "16.0.0"
-source = "git+https://github.com/LiGoldragon/signal?rev=f8483cd7f8ad45ccf4067768bc8999a6b3ecfa6f#f8483cd7f8ad45ccf4067768bc8999a6b3ecfa6f"
+version = "18.0.0"
+source = "git+https://github.com/LiGoldragon/signal?rev=1ba7c856c48da8bea78868ddb0026eea5d091a16#1ba7c856c48da8bea78868ddb0026eea5d091a16"
 dependencies = [
  "datom-codec",
  "futures-core",
@@ -825,8 +825,8 @@ checksum = "35ce68ad442924d0ecb5b35745e9f6c4acff2825ebb76cfccafacef9eed5315f"
 
 [[package]]
 name = "translator"
-version = "0.13.0"
-source = "git+https://github.com/LiGoldragon/translator?rev=ec4980317a06b2d0c2d3430e6d4f9e6dd47c7eb0#ec4980317a06b2d0c2d3430e6d4f9e6dd47c7eb0"
+version = "0.14.0"
+source = "git+https://github.com/LiGoldragon/translator?rev=6c878ba8cc8ab7ae1de89b3a5dbd7a91f62cbcd1#6c878ba8cc8ab7ae1de89b3a5dbd7a91f62cbcd1"
 dependencies = [
  "datom-codec",
  "libc",
@@ -839,8 +839,8 @@ dependencies = [
 
 [[package]]
 name = "translator-client"
-version = "0.9.0"
-source = "git+https://github.com/LiGoldragon/translator?rev=1c5c8f17baf1788da7d00723d6964fba2a10510c#1c5c8f17baf1788da7d00723d6964fba2a10510c"
+version = "0.10.0"
+source = "git+https://github.com/LiGoldragon/translator?rev=ff0629ac3d71b6ff54d237e81fb5611dc7382f47#ff0629ac3d71b6ff54d237e81fb5611dc7382f47"
 dependencies = [
  "datom-codec",
  "nexus-exchange",
@@ -852,8 +852,8 @@ dependencies = [
 
 [[package]]
 name = "translator-contract"
-version = "0.6.0"
-source = "git+https://github.com/LiGoldragon/translator?rev=1c5c8f17baf1788da7d00723d6964fba2a10510c#1c5c8f17baf1788da7d00723d6964fba2a10510c"
+version = "0.7.0"
+source = "git+https://github.com/LiGoldragon/translator?rev=ff0629ac3d71b6ff54d237e81fb5611dc7382f47#ff0629ac3d71b6ff54d237e81fb5611dc7382f47"
 dependencies = [
  "datom-codec",
  "nexus",
@@ -864,8 +864,8 @@ dependencies = [
 
 [[package]]
 name = "translator-serving"
-version = "0.14.0"
-source = "git+https://github.com/LiGoldragon/translator?rev=1c5c8f17baf1788da7d00723d6964fba2a10510c#1c5c8f17baf1788da7d00723d6964fba2a10510c"
+version = "0.15.2"
+source = "git+https://github.com/LiGoldragon/translator?rev=ff0629ac3d71b6ff54d237e81fb5611dc7382f47#ff0629ac3d71b6ff54d237e81fb5611dc7382f47"
 dependencies = [
  "datom-codec",
  "nexus",

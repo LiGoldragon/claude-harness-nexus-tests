@@ -1,7 +1,7 @@
 # Claude Harness Nexus tests
 
 The tests of the [Claude Harness Nexus](https://github.com/LiGoldragon/claude-harness-nexus)
-1.1.8, apart from its code. They run through the public surface of its crates
+1.2.0, apart from its code. They run through the public surface of its crates
 (`claude-harness-contract`, `claude-harness-nexus-wire`,
 `claude-harness-nexus`, `claude-harness-nexus-translator`), taken by git at
 the one rev the workspace pins, and through the Claude Harness package built
@@ -9,11 +9,17 @@ from that same rev. Each scenario that touches the filesystem holds a
 `Sandbox` (`src/lib.rs`): a directory of its own under the temporary
 directory, removed when the scenario ends.
 
-The pin is written in the workspace dependencies of `Cargo.toml`: `f5c8b02`,
-the claude-harness-nexus commit of 1.1.8 (Claude 1.1.8), pushed to its `notion-harness`
-branch. The four crates are taken by git at that rev. The shared libraries (the Capsule's contract at capsule-nexus
-`e536d5d`, the Loom's library at message-nexus `78a777c` (Message Nexus 0.2.0; message 0.1.0, loom 1.2.0), the harness library at `1baa0d9`, signal, nexus, translator,
-datom-codec) are pinned at the revs the claude-harness-nexus repository holds.
+The pin is written in the workspace dependencies of `Cargo.toml`: `9840ec9`,
+the claude-harness-nexus commit of 1.2.0, pushed to its `notion-harness`
+branch. The four crates are taken by git at that rev.
+The shared libraries are pinned at the revs the claude-harness-nexus
+repository holds: the Capsule's contract at capsule-nexus `f779ba5` (1.3.1),
+the Loom's library 1.3.0 at signal-message-nexus `865d0e4`, the harness
+library 1.1.0 at `66a018e`, signal 18.0.0 at `1ba7c85`, nexus 0.18.0 at
+`b066d9d`, the translator root at `6c878ba` and its contract and serving at
+`ff0629a`, and datom-codec. The greetings are read as
+`<X as Greeting>::GREETING` and a type's own digest as
+`<X as Contracted>::CONTRACT_DIGEST`; no per-file `DIGEST` exists.
 
 A new claude-harness-nexus commit is tested by changing that rev, then
 `cargo metadata` (it re-resolves the lock for the four crates) and `nix run

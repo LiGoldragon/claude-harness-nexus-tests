@@ -12,7 +12,7 @@ use capsule::signal::{
     Directory, Harness, Known, Milliseconds, Model, Pane, PaneId, QuintupleEffort, Session,
 };
 use claude_harness::emission::{
-    Emission, Follow_Data, Following_Data, Following_Data_Followed_Data, Minting_Data, Outcome,
+    Emission, Follow, Following_Data, Following_Data_Followed_Data, Minting_Data, Outcome,
 };
 use claude_harness::matrix::Configuration;
 use claude_harness::meta::Set;
@@ -94,7 +94,7 @@ impl Emitter for ScriptedEmitter {
 }
 
 impl Emitting {
-    fn follows(&self) -> Vec<Follow_Data> {
+    fn follows(&self) -> Vec<Follow> {
         self.asked
             .lock()
             .unwrap()
@@ -391,7 +391,7 @@ fn start_mints_a_session_starts_its_pane_with_begin_then_follows_from_the_start(
     );
     assert_eq!(
         fixture.emitting.follows(),
-        vec![Follow_Data {
+        vec![Follow {
             transcripts: Transcripts("/projects".into()),
             session_id: session("s1"),
             offset: Offset(0),
@@ -2297,7 +2297,9 @@ fn every_failure_reaches_a_subscriber_that_has_not_taken_the_one_before() {
 mod over_a_socket {
     use super::*;
     use nexus_exchange::{EndingFrameReading, ValueRestoring, ValueWriting};
-    use signal::{Conclusion, Contracted, Delivery, Dispatch, FrameCapacity, HandshakeReceipt};
+    use signal::{
+        Conclusion, Delivery, Dispatch, FrameCapacity, Greeting as GreetingTrait, HandshakeReceipt,
+    };
     use std::os::unix::net::UnixListener;
     use std::path::{Path, PathBuf};
 
@@ -2327,7 +2329,7 @@ mod over_a_socket {
             let receipt = match greeting {
                 Greeting::Settled => HandshakeReceipt::Greeted(greeted.contract_digest),
                 Greeting::Refused => {
-                    HandshakeReceipt::ContractMismatch(CapsuleInput::greeting().contract_digest)
+                    HandshakeReceipt::ContractMismatch(<CapsuleInput as GreetingTrait>::GREETING)
                 }
             };
             stream
