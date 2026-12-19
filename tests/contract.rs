@@ -22,8 +22,11 @@ fn both_sockets_greet_the_release_peer() {
 
 /// The public contract covers what it imports: the digest of the `Input`
 /// takes in the digests of the harness's, the Loom's and the Capsule's types
-/// it names, so a change in any of them changes it, and the greeting is that
-/// digest composed with the `Output`'s.
+/// it names, so a change in any of them changes it; the `Output`'s digest
+/// takes in the types it names (the session's id, the observed session three
+/// times, the failure and what the Nexus has not observed), and the meta
+/// signal's `Set`, `Input` and `Output` compose as their ethos names them. The
+/// greeting is the `Input`'s digest composed with the `Output`'s.
 #[test]
 fn the_public_contract_covers_what_it_imports() {
     type SessionId = harness::SessionId;
@@ -31,6 +34,12 @@ fn the_public_contract_covers_what_it_imports() {
     type Model = capsule::signal::Model;
     type Directory = capsule::signal::Directory;
     type Pane = capsule::signal::Pane;
+    type Session = capsule::signal::Session;
+    type Milliseconds = capsule::signal::Milliseconds;
+    type Transcripts = harness::Transcripts;
+    type Failure = harness::Failure;
+    type Unobserved = nexus::Unobserved;
+    type Observed = claude_harness::signal::Observed;
     assert_eq!(
         <claude_harness::signal::Input as Contracted>::CONTRACT_DIGEST,
         Handshake::composed(
@@ -49,6 +58,46 @@ fn the_public_contract_covers_what_it_imports() {
                 <SessionId as Contracted>::CONTRACT_DIGEST,
                 <SessionId as Contracted>::CONTRACT_DIGEST,
             ],
+        ),
+    );
+    assert_eq!(
+        <claude_harness::signal::Output as Contracted>::CONTRACT_DIGEST,
+        Handshake::composed(
+            ContractDigest(-8_907_811_970_886_434_447),
+            &[
+                <SessionId as Contracted>::CONTRACT_DIGEST,
+                <Observed as Contracted>::CONTRACT_DIGEST,
+                <Observed as Contracted>::CONTRACT_DIGEST,
+                <Observed as Contracted>::CONTRACT_DIGEST,
+                <SessionId as Contracted>::CONTRACT_DIGEST,
+                <Failure as Contracted>::CONTRACT_DIGEST,
+                <Unobserved as Contracted>::CONTRACT_DIGEST,
+            ],
+        ),
+    );
+    assert_eq!(
+        <claude_harness::meta::Set as Contracted>::CONTRACT_DIGEST,
+        Handshake::composed(
+            ContractDigest(7_132_268_742_214_579_919),
+            &[
+                <Transcripts as Contracted>::CONTRACT_DIGEST,
+                <Session as Contracted>::CONTRACT_DIGEST,
+                <Milliseconds as Contracted>::CONTRACT_DIGEST,
+            ],
+        ),
+    );
+    assert_eq!(
+        <claude_harness::meta::Input as Contracted>::CONTRACT_DIGEST,
+        Handshake::composed(
+            ContractDigest(6_662_815_775_755_083_738),
+            &[<claude_harness::meta::Set as Contracted>::CONTRACT_DIGEST],
+        ),
+    );
+    assert_eq!(
+        <claude_harness::meta::Output as Contracted>::CONTRACT_DIGEST,
+        Handshake::composed(
+            ContractDigest(1_680_212_034_508_709_934),
+            &[<claude_harness::meta::Set as Contracted>::CONTRACT_DIGEST],
         ),
     );
     assert_eq!(

@@ -1,5 +1,26 @@
 # Upgrades
 
+## 0.2.1 — a revision: the contract test gap of the 98s8 audit, finding 5
+
+**Nothing moves together.** The code is not changed, and the pin stays at
+`9840ec9` (claude-harness-nexus 1.2.0). The greetings stay as 0.2.0 has them
+(public `6725063809296361532`, meta `6180509897925633680`, the Capsule
+`1933157206963538476`).
+
+- `tests/contract.rs`: finding 5 said the scenario on what the public
+  contract covers asserted the composition of the public `Input` but not of
+  its `Output`. It now pins the public `Output`'s digest (base
+  `-8907811970886434447`) composed with the digests of the types it names, in
+  the order the generated `signal.rs` names them: the session's id, `Observed`
+  three times (`Listed`, `Subscribed`, `Changed`), the session's id and the
+  `Failure` of `Failed`, and `nexus::Unobserved`. The same gap held for the
+  meta signal, whose `Input` and `Output` were pinned by their greeting only:
+  the scenario now pins the meta `Set` (base `7132268742214579919`, composed
+  with `Transcripts`, `Session` and `Milliseconds`), the meta `Input` (base
+  `6662815775755083738`) and the meta `Output` (base `1680212034508709934`),
+  each composed with the `Set`'s digest.
+- `Cargo.lock` and `Cargo.nix` are regenerated for the version.
+
 ## 0.2.0 — the repin of 82n3: the tests of claude-harness-nexus 1.2.0 (Ethos Zero 52.0.1, Signal 18, Nexus 0.18, Translator 0.14.1, Capsule 1.3.1)
 
 **Move all peers together; a 1.1.8 peer does not greet.** The greetings move
