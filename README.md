@@ -1,7 +1,7 @@
 # Claude Harness Nexus tests
 
 The tests of the [Claude Harness Nexus](https://github.com/LiGoldragon/claude-harness-nexus)
-1.1.6, apart from its code. They run through the public surface of its crates
+1.1.7, apart from its code. They run through the public surface of its crates
 (`claude-harness-contract`, `claude-harness-nexus-wire`,
 `claude-harness-nexus`, `claude-harness-nexus-translator`), taken by git at
 the one rev the workspace pins, and through the Claude Harness package built
@@ -9,8 +9,8 @@ from that same rev. Each scenario that touches the filesystem holds a
 `Sandbox` (`src/lib.rs`): a directory of its own under the temporary
 directory, removed when the scenario ends.
 
-The pin is written in the workspace dependencies of `Cargo.toml`: `abd7ff9`,
-the claude-harness-nexus commit of 1.1.6, pushed to its `notion-harness`
+The pin is written in the workspace dependencies of `Cargo.toml`: `2d36904`,
+the claude-harness-nexus commit of 1.1.7 (Claude 1.1.7), pushed to its `notion-harness`
 branch. The four crates are taken by git at that rev; there is no `[patch]`
 table. The shared libraries (the Capsule's contract at capsule-nexus
 `e2edf14`, the Loom's library at message-nexus `2192306`, the harness library at `1baa0d9`, signal, nexus, translator,

@@ -1,11 +1,11 @@
 [package]
 name = "claude-harness-nexus-tests"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2021"
 rust-version = "1.89"
 publish = false
 
-# The tests of Claude Harness Nexus 1.1.6, run through the public surface of
+# The tests of Claude Harness Nexus 1.1.7, run through the public surface of
 # its crates, taken by git at the commit whose behaviour they test. A new
 # commit is tested by repinning that rev in the workspace dependencies below,
 # the one place it is written: the flake builds the Claude Harness package
@@ -14,10 +14,10 @@ publish = false
 [workspace]
 
 [workspace.dependencies]
-claude-harness-contract = { git = "https://github.com/LiGoldragon/claude-harness-nexus", rev = "abd7ff9574f47e295ae90d1ce03b0c2c51723a17" }
-claude-harness-nexus-wire = { git = "https://github.com/LiGoldragon/claude-harness-nexus", rev = "abd7ff9574f47e295ae90d1ce03b0c2c51723a17" }
-claude-harness-nexus = { git = "https://github.com/LiGoldragon/claude-harness-nexus", rev = "abd7ff9574f47e295ae90d1ce03b0c2c51723a17" }
-claude-harness-nexus-translator = { git = "https://github.com/LiGoldragon/claude-harness-nexus", rev = "abd7ff9574f47e295ae90d1ce03b0c2c51723a17" }
+claude-harness-contract = { git = "https://github.com/LiGoldragon/claude-harness-nexus", rev = "2d369046951f5a61891c40772523d0a56c912900" }
+claude-harness-nexus-wire = { git = "https://github.com/LiGoldragon/claude-harness-nexus", rev = "2d369046951f5a61891c40772523d0a56c912900" }
+claude-harness-nexus = { git = "https://github.com/LiGoldragon/claude-harness-nexus", rev = "2d369046951f5a61891c40772523d0a56c912900" }
+claude-harness-nexus-translator = { git = "https://github.com/LiGoldragon/claude-harness-nexus", rev = "2d369046951f5a61891c40772523d0a56c912900" }
 
 [features]
 default = []

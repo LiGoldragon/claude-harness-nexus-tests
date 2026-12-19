@@ -27,6 +27,14 @@ const SHELL_STARTED: &str = r#"{"isSidechain":false,"type":"user","message":{"ro
 const SUBAGENT_STARTED: &str = r#"{"isSidechain":false,"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_03","content":"launched"}]},"toolUseResult":{"status":"async_launched","agentId":"a41f0c","description":"Read the audit"}}"#;
 const SUBAGENT_ANSWERED: &str = r#"{"isSidechain":false,"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_04","content":"done"}]},"toolUseResult":{"status":"completed","agentId":"a41f0d","content":[]}}"#;
 const MONITOR_STARTED: &str = r#"{"isSidechain":false,"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_05","content":"watching"}]},"toolUseResult":{"taskId":"m9x1","persistent":false,"timeoutMs":300000}}"#;
+// A monitor's result of its three keys and one more: no row of Claude's tells
+// a monitor so.
+const MONITOR_WITH_AN_EXTRA_KEY: &str = r#"{"isSidechain":false,"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"toolu_09","content":"watching"}]},"toolUseResult":{"taskId":"m9x2","persistent":false,"timeoutMs":300000,"description":"watch the log"}}"#;
+// A failure whose message content is a plain string, not items.
+const FAILED_WITH_PLAIN_CONTENT: &str = r#"{"type":"assistant","isApiErrorMessage":true,"message":{"model":"<synthetic>","stop_reason":"stop_sequence","usage":{"input_tokens":0},"content":"You've hit your weekly limit · resets 7am"}}"#;
+// A failure with no message at all.
+const FAILED_WITHOUT_MESSAGE: &str =
+    r#"{"type":"assistant","isApiErrorMessage":true,"error":"rate_limit"}"#;
 const ENDED_WORK: &str = r#"{"type":"queue-operation","operation":"enqueue","timestamp":"2026-12-18T16:05:00.000Z","content":"<task-notification>\n<task-id>b7k2q9</task-id>\n<status>completed</status>\n<summary>Done</summary>\n</task-notification>"}"#;
 // Redacted from real rows: a shell started whose id begins with s, though the
 // ids Claude Code allots to shells begin with b.
@@ -96,6 +104,23 @@ fn work_begun_in_the_background_starts_and_its_notice_ends_it() {
             Event::WorkEnded(WorkId("b7k2q9".into())),
         ]
     );
+}
+
+#[test]
+fn a_tool_result_object_of_a_monitors_three_keys_and_another_is_not_work_started() {
+    assert_eq!(
+        events(&[MONITOR_WITH_AN_EXTRA_KEY, MONITOR_STARTED].join("\n")),
+        vec![Event::WorkStarted(WorkId("m9x1".into()))]
+    );
+}
+
+#[test]
+fn a_failure_is_the_first_items_text_and_never_a_plain_string_content() {
+    assert_eq!(
+        events(FAILED_WITH_PLAIN_CONTENT),
+        vec![Event::Failed(Failure(String::new()))]
+    );
+    assert_eq!(events(FAILED_WITHOUT_MESSAGE), Vec::<Event>::new());
 }
 
 /// The state and the work in flight the events bring a session to, as the

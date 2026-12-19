@@ -1,5 +1,20 @@
 # Upgrades
 
+## 0.1.5 — a revision: the tests of claude-harness-nexus 1.1.7 (harness-nexus 1.6.0, what Claude's transcript tells)
+
+**Nothing moves together** but the code under test, claude-harness-nexus
+1.1.7. The greetings stay as 0.1.4 has them (public `7020226852824623144`,
+meta `8580158156383025873`, the Capsule `3201765465725208255`).
+
+- `tests/transcript.rs`: a monitor's `toolUseResult` of `taskId`,
+  `persistent` and `timeoutMs` and one more key is no `WorkStarted`; a Failed
+  row whose `message.content` is a plain string is not taken as the failure
+  (the failure is empty), and a Failed row with no `message` is no `Failed`.
+- **Pin.** `2d36904` (claude-harness-nexus 1.1.7, Claude 1.1.7) in the
+  workspace dependencies, pushed to its `notion-harness` branch; the temporary
+  `[patch]` to the worktree is removed. The shared libraries' pins are
+  unchanged. `Cargo.lock` and `Cargo.nix` are regenerated.
+
 ## 0.1.4 — a revision: the test gaps of the bqvi audit, finding 3 (Claude)
 
 **Nothing moves together.** The code is not changed: the pin stays at
