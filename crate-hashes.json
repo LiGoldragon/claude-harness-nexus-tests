@@ -1,0 +1,23 @@
+{
+  "git+https://github.com/LiGoldragon/capsule-nexus?rev=771054274df7f9db54821b210bb540376fe40eb3#capsule-contract@1.2.3": "0mkzz0qrysmvq23blh0n4ys3xpk6afqy1h7imm21qy4k5nrnb4nl",
+  "git+https://github.com/LiGoldragon/capsule-nexus?rev=771054274df7f9db54821b210bb540376fe40eb3#loom@1.2.3": "0mkzz0qrysmvq23blh0n4ys3xpk6afqy1h7imm21qy4k5nrnb4nl",
+  "git+https://github.com/LiGoldragon/capsule-nexus?rev=771054274df7f9db54821b210bb540376fe40eb3#message@1.2.3": "0mkzz0qrysmvq23blh0n4ys3xpk6afqy1h7imm21qy4k5nrnb4nl",
+  "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=e94d0486cd7ae01a12d8187240778ff72a855ad8#1.1.1": "0vc6hq15vmp2pb8j58154d7yf9bgx9rzv6m7vkcfddmah56ln7mb",
+  "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=e94d0486cd7ae01a12d8187240778ff72a855ad8#claude-harness-contract@1.1.1": "0vc6hq15vmp2pb8j58154d7yf9bgx9rzv6m7vkcfddmah56ln7mb",
+  "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=e94d0486cd7ae01a12d8187240778ff72a855ad8#claude-harness-nexus-translator@1.1.1": "0vc6hq15vmp2pb8j58154d7yf9bgx9rzv6m7vkcfddmah56ln7mb",
+  "git+https://github.com/LiGoldragon/claude-harness-nexus?rev=e94d0486cd7ae01a12d8187240778ff72a855ad8#claude-harness-nexus-wire@1.1.1": "0vc6hq15vmp2pb8j58154d7yf9bgx9rzv6m7vkcfddmah56ln7mb",
+  "git+https://github.com/LiGoldragon/datom-codec?rev=f95dddeecaddf1a2ce9314e653c68862cc575e4d#0.41.0": "1xky0rb0pp7nllvxskk3a0abm6s2fh5n1j1fxrxa1bqibvnjrw4y",
+  "git+https://github.com/LiGoldragon/datom-codec?rev=f95dddeecaddf1a2ce9314e653c68862cc575e4d#datom-codec-derive@0.35.0": "1xky0rb0pp7nllvxskk3a0abm6s2fh5n1j1fxrxa1bqibvnjrw4y",
+  "git+https://github.com/LiGoldragon/ethos-zero?rev=ab7a180db70193a0e6cd0a6e4467b49aab977e74#41.0.0": "1g3a22h1z564a09y9x4yj54avx2rnny3mzshm1n891m8lz5bwh37",
+  "git+https://github.com/LiGoldragon/harness-nexus-library?rev=1baa0d911f8ce018edc860c225a91ca54b4902e9#1.0.2": "1r7l46f919y9dg1qdclskyc47nm689ncfw8mvvy850q3in7j284l",
+  "git+https://github.com/LiGoldragon/nexus?rev=7708f8fd1e6dbea514946018f1b471e186bc4ab0#0.17.0": "1kg8hzyd5bx3bjn9b358gms75hifp9i0i9m0wpi7sgqjjllwgx4b",
+  "git+https://github.com/LiGoldragon/nexus?rev=7708f8fd1e6dbea514946018f1b471e186bc4ab0#nexus-exchange@0.11.0": "1kg8hzyd5bx3bjn9b358gms75hifp9i0i9m0wpi7sgqjjllwgx4b",
+  "git+https://github.com/LiGoldragon/nexus?rev=7708f8fd1e6dbea514946018f1b471e186bc4ab0#nexus-querying@0.11.0": "1kg8hzyd5bx3bjn9b358gms75hifp9i0i9m0wpi7sgqjjllwgx4b",
+  "git+https://github.com/LiGoldragon/nexus?rev=7708f8fd1e6dbea514946018f1b471e186bc4ab0#nexus-serving@0.12.0": "1kg8hzyd5bx3bjn9b358gms75hifp9i0i9m0wpi7sgqjjllwgx4b",
+  "git+https://github.com/LiGoldragon/protos?rev=e1d7e966f5c2fbaa62c6fa543f1717f461eaa2a3#0.37.0": "0cdzr3dnm2d98scy3ycqqaschagxfh50gdzjn7yb6wvm4nldg2y0",
+  "git+https://github.com/LiGoldragon/signal?rev=f8483cd7f8ad45ccf4067768bc8999a6b3ecfa6f#16.0.0": "14jj1y86y06ckm37z23xry3982mzqldxsrfvx9i1757n3fivm5j6",
+  "git+https://github.com/LiGoldragon/translator?rev=1c5c8f17baf1788da7d00723d6964fba2a10510c#translator-client@0.9.0": "13rl5yzbdhp6kll3zx8sysv1dr14wysaj6054aylh9rz6w8bpnqq",
+  "git+https://github.com/LiGoldragon/translator?rev=1c5c8f17baf1788da7d00723d6964fba2a10510c#translator-contract@0.6.0": "13rl5yzbdhp6kll3zx8sysv1dr14wysaj6054aylh9rz6w8bpnqq",
+  "git+https://github.com/LiGoldragon/translator?rev=1c5c8f17baf1788da7d00723d6964fba2a10510c#translator-serving@0.14.0": "13rl5yzbdhp6kll3zx8sysv1dr14wysaj6054aylh9rz6w8bpnqq",
+  "git+https://github.com/LiGoldragon/translator?rev=ec4980317a06b2d0c2d3430e6d4f9e6dd47c7eb0#0.13.0": "1qq7h1swds5582zybnyj9rpvwvvrgg29ap5wxkhx4bmfs4vljpbk"
+}
