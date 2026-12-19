@@ -1,7 +1,6 @@
 //! What a subscriber is told, through the public surface of
 //! `claude-harness-nexus`'s `Subscribers`: `Subscribed` once, then each
-//! session's newest `Changed` and `Failed` alone, and a subscription let go
-//! once its stream is dropped.
+//! session's newest `Changed` alone, and every `Failed`.
 
 use capsule::signal::{Model, QuintupleEffort};
 use claude_harness::signal::{Failed_Data, Observed};
@@ -41,7 +40,7 @@ fn frames(stream: signal::Stream<ObservedSessions, Told>) -> Vec<Frame<ObservedS
 }
 
 #[test]
-fn a_subscriber_behind_is_given_each_sessions_newest_alone_in_the_order_first_told() {
+fn a_subscriber_behind_is_given_each_sessions_newest_change_alone_and_every_failure() {
     let subscribers = Subscribers::of(ObservedSessions(vec![observed("a", 0)]));
     let stream = subscribers.open();
     for tokens in 1..=1000 {
@@ -57,6 +56,7 @@ fn a_subscriber_behind_is_given_each_sessions_newest_alone_in_the_order_first_to
             Frame::Opened(ObservedSessions(vec![observed("a", 0)])),
             Frame::Changed(Told::Changed(observed("a", 1000))),
             Frame::Changed(Told::Changed(observed("b", 1000))),
+            Frame::Changed(failed("a", "first")),
             Frame::Changed(failed("a", "second")),
         ]
     );
@@ -77,14 +77,4 @@ fn a_subscription_opens_on_what_was_told_before_it_and_a_failure_changes_no_sess
         frames(stream),
         vec![Frame::Opened(ObservedSessions(vec![observed("a", 5)]))]
     );
-}
-
-#[test]
-fn a_subscription_dropped_is_let_go_at_the_next_change() {
-    let subscribers = Subscribers::of(ObservedSessions(Vec::new()));
-    let stream = subscribers.open();
-    assert_eq!(subscribers.subscriptions_held(), 1);
-    drop(stream);
-    subscribers.tell(Told::Changed(observed("a", 1)));
-    assert_eq!(subscribers.subscriptions_held(), 0);
 }

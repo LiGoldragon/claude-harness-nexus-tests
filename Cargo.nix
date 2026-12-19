@@ -219,13 +219,13 @@ rec {
       };
       "capsule-contract" = rec {
         crateName = "capsule-contract";
-        version = "1.2.3";
+        version = "1.2.4";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/capsule-nexus";
-          rev = "771054274df7f9db54821b210bb540376fe40eb3";
-          sha256 = "0mkzz0qrysmvq23blh0n4ys3xpk6afqy1h7imm21qy4k5nrnb4nl";
+          rev = "e2edf143424337cc974f2da8ff99a016830988f7";
+          sha256 = "1hksmyl16297zyplxy1vpyra8cbh75pfpiwb1xw4y92yvh0kzhq3";
         };
         libName = "capsule";
         dependencies = [
@@ -302,13 +302,13 @@ rec {
       };
       "claude-harness-contract" = rec {
         crateName = "claude-harness-contract";
-        version = "1.1.1";
+        version = "1.1.6";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/claude-harness-nexus";
-          rev = "e94d0486cd7ae01a12d8187240778ff72a855ad8";
-          sha256 = "0vc6hq15vmp2pb8j58154d7yf9bgx9rzv6m7vkcfddmah56ln7mb";
+          rev = "abd7ff9574f47e295ae90d1ce03b0c2c51723a17";
+          sha256 = "0wqkw51vnavacdz01ja1rlcn4sfr9782d2hqmar2y2vcnkdqgqp4";
         };
         libName = "claude_harness";
         dependencies = [
@@ -327,6 +327,11 @@ rec {
             packageId = "harness-nexus-library";
             rename = "harness";
             usesDefaultFeatures = false;
+          }
+          {
+            name = "libc";
+            packageId = "libc";
+            optional = true;
           }
           {
             name = "loom";
@@ -396,21 +401,21 @@ rec {
           }
         ];
         features = {
-          "claude" = [ "datom" "dep:serde" "dep:serde_json" "dep:rustix" "dep:translator-contract" "dep:shared-translator" "shared-translator/text" "dep:translator-serving" "translator-serving/text" ];
+          "claude" = [ "datom" "dep:serde" "dep:serde_json" "dep:rustix" "dep:libc" "dep:translator-contract" "dep:shared-translator" "shared-translator/text" "dep:translator-serving" "translator-serving/text" ];
           "datom" = [ "dep:datom-codec" "dep:protos" "capsule/datom" "message/datom" "harness/datom" "loom/datom" "signal/datom" "nexus/datom" ];
         };
         resolvedDefaultFeatures = [ "claude" "datom" "default" ];
       };
       "claude-harness-nexus" = rec {
         crateName = "claude-harness-nexus";
-        version = "1.1.1";
+        version = "1.1.6";
         edition = "2021";
         crateBin = [];
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/claude-harness-nexus";
-          rev = "e94d0486cd7ae01a12d8187240778ff72a855ad8";
-          sha256 = "0vc6hq15vmp2pb8j58154d7yf9bgx9rzv6m7vkcfddmah56ln7mb";
+          rev = "abd7ff9574f47e295ae90d1ce03b0c2c51723a17";
+          sha256 = "0wqkw51vnavacdz01ja1rlcn4sfr9782d2hqmar2y2vcnkdqgqp4";
         };
         libName = "claude_harness_nexus";
         dependencies = [
@@ -490,7 +495,7 @@ rec {
       };
       "claude-harness-nexus-tests" = rec {
         crateName = "claude-harness-nexus-tests";
-        version = "0.1.1";
+        version = "0.1.3";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "claude_harness_nexus_tests";
@@ -595,14 +600,14 @@ rec {
       };
       "claude-harness-nexus-translator" = rec {
         crateName = "claude-harness-nexus-translator";
-        version = "1.1.1";
+        version = "1.1.6";
         edition = "2021";
         crateBin = [];
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/claude-harness-nexus";
-          rev = "e94d0486cd7ae01a12d8187240778ff72a855ad8";
-          sha256 = "0vc6hq15vmp2pb8j58154d7yf9bgx9rzv6m7vkcfddmah56ln7mb";
+          rev = "abd7ff9574f47e295ae90d1ce03b0c2c51723a17";
+          sha256 = "0wqkw51vnavacdz01ja1rlcn4sfr9782d2hqmar2y2vcnkdqgqp4";
         };
         libName = "claude_harness_translator";
         dependencies = [
@@ -649,13 +654,13 @@ rec {
       };
       "claude-harness-nexus-wire" = rec {
         crateName = "claude-harness-nexus-wire";
-        version = "1.1.1";
+        version = "1.1.6";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/claude-harness-nexus";
-          rev = "e94d0486cd7ae01a12d8187240778ff72a855ad8";
-          sha256 = "0vc6hq15vmp2pb8j58154d7yf9bgx9rzv6m7vkcfddmah56ln7mb";
+          rev = "abd7ff9574f47e295ae90d1ce03b0c2c51723a17";
+          sha256 = "0wqkw51vnavacdz01ja1rlcn4sfr9782d2hqmar2y2vcnkdqgqp4";
         };
         libName = "claude_harness_nexus_wire";
         dependencies = [
@@ -688,6 +693,11 @@ rec {
           {
             name = "signal";
             packageId = "signal";
+            usesDefaultFeatures = false;
+          }
+          {
+            name = "tempfile";
+            packageId = "tempfile";
             usesDefaultFeatures = false;
           }
           {
@@ -866,6 +876,22 @@ rec {
           "default" = [ "datom" ];
         };
         resolvedDefaultFeatures = [ "datom" "default" ];
+      };
+      "fastrand" = rec {
+        crateName = "fastrand";
+        version = "2.5.0";
+        edition = "2018";
+        sha256 = "08q2r30y62winysimnlpbvw9kiwn0rmdlidqlmzd6z90mv764z6s";
+        authors = [
+          "Stjepan Glavina <stjepang@gmail.com>"
+        ];
+        features = {
+          "default" = [ "std" ];
+          "getrandom" = [ "dep:getrandom" ];
+          "js" = [ "std" "getrandom" ];
+          "std" = [ "alloc" ];
+        };
+        resolvedDefaultFeatures = [ "alloc" "default" "std" ];
       };
       "fnv" = rec {
         crateName = "fnv";
@@ -1253,13 +1279,13 @@ rec {
       };
       "loom" = rec {
         crateName = "loom";
-        version = "1.2.3";
+        version = "1.2.0";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
-          url = "https://github.com/LiGoldragon/capsule-nexus";
-          rev = "771054274df7f9db54821b210bb540376fe40eb3";
-          sha256 = "0mkzz0qrysmvq23blh0n4ys3xpk6afqy1h7imm21qy4k5nrnb4nl";
+          url = "https://github.com/LiGoldragon/message-nexus";
+          rev = "2192306ef1e1ab3716307fce382aa509b62f86fa";
+          sha256 = "1gpjqnb0zi0fa5hslq0gbc6v802ym805kjsxvrac9lnpmgxpbkb3";
         };
         dependencies = [
           {
@@ -1328,19 +1354,28 @@ rec {
       };
       "message" = rec {
         crateName = "message";
-        version = "1.2.3";
+        version = "0.1.0";
         edition = "2021";
         workspace_member = null;
         src = pkgs.fetchgit {
-          url = "https://github.com/LiGoldragon/capsule-nexus";
-          rev = "771054274df7f9db54821b210bb540376fe40eb3";
-          sha256 = "0mkzz0qrysmvq23blh0n4ys3xpk6afqy1h7imm21qy4k5nrnb4nl";
+          url = "https://github.com/LiGoldragon/message-nexus";
+          rev = "2192306ef1e1ab3716307fce382aa509b62f86fa";
+          sha256 = "1gpjqnb0zi0fa5hslq0gbc6v802ym805kjsxvrac9lnpmgxpbkb3";
         };
         dependencies = [
           {
             name = "datom-codec";
             packageId = "datom-codec";
             optional = true;
+          }
+          {
+            name = "loom";
+            packageId = "loom";
+          }
+          {
+            name = "nexus";
+            packageId = "nexus";
+            usesDefaultFeatures = false;
           }
           {
             name = "protos";
@@ -1360,7 +1395,7 @@ rec {
           }
         ];
         features = {
-          "datom" = [ "dep:datom-codec" "dep:protos" "signal/datom" ];
+          "datom" = [ "dep:datom-codec" "dep:protos" "loom/datom" "signal/datom" "nexus/datom" ];
         };
         resolvedDefaultFeatures = [ "datom" "default" ];
       };
@@ -1718,6 +1753,25 @@ rec {
           "zerocopy" = [ "fs" "uio" ];
         };
         resolvedDefaultFeatures = [ "default" "feature" "fs" "memoffset" "poll" "process" "signal" "socket" "user" ];
+      };
+      "once_cell" = rec {
+        crateName = "once_cell";
+        version = "1.21.4";
+        edition = "2021";
+        sha256 = "0l1v676wf71kjg2khch4dphwh1jp3291ffiymr2mvy1kxd5kwz4z";
+        authors = [
+          "Aleksey Kladov <aleksey.kladov@gmail.com>"
+        ];
+        features = {
+          "alloc" = [ "race" ];
+          "atomic-polyfill" = [ "critical-section" ];
+          "critical-section" = [ "dep:critical-section" "portable-atomic" ];
+          "default" = [ "std" ];
+          "parking_lot" = [ "dep:parking_lot_core" ];
+          "portable-atomic" = [ "dep:portable-atomic" ];
+          "std" = [ "alloc" ];
+        };
+        resolvedDefaultFeatures = [ "alloc" "race" "std" ];
       };
       "pin-project-lite" = rec {
         crateName = "pin-project-lite";
@@ -2503,6 +2557,46 @@ rec {
           "test" = [ "syn-test-suite/all-features" ];
         };
         resolvedDefaultFeatures = [ "clone-impls" "default" "derive" "extra-traits" "full" "parsing" "printing" "proc-macro" "visit" "visit-mut" ];
+      };
+      "tempfile" = rec {
+        crateName = "tempfile";
+        version = "3.27.0";
+        edition = "2021";
+        sha256 = "1gblhnyfjsbg9wjg194n89wrzah7jy3yzgnyzhp56f3v9jd7wj9j";
+        authors = [
+          "Steven Allen <steven@stebalien.com>"
+          "The Rust Project Developers"
+          "Ashley Mannix <ashleymannix@live.com.au>"
+          "Jason White <me@jasonwhite.io>"
+        ];
+        dependencies = [
+          {
+            name = "fastrand";
+            packageId = "fastrand";
+          }
+          {
+            name = "once_cell";
+            packageId = "once_cell";
+            usesDefaultFeatures = false;
+            features = [ "std" ];
+          }
+          {
+            name = "rustix";
+            packageId = "rustix";
+            target = { target, features }: ((target."unix" or false) || ("wasi" == target."os" or null));
+            features = [ "fs" ];
+          }
+          {
+            name = "windows-sys";
+            packageId = "windows-sys";
+            target = { target, features }: (target."windows" or false);
+            features = [ "Win32_Storage_FileSystem" "Win32_Foundation" ];
+          }
+        ];
+        features = {
+          "default" = [ "getrandom" ];
+          "getrandom" = [ "dep:getrandom" ];
+        };
       };
       "thiserror" = rec {
         crateName = "thiserror";

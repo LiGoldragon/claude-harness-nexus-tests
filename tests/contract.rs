@@ -11,11 +11,11 @@ use signal::{ContractDigest, Contracted, Handshake, HandshakeReceipt};
 fn both_sockets_greet_the_release_peer() {
     assert_eq!(
         claude_harness::signal::Input::greeting().contract_digest,
-        ContractDigest(-6_230_798_714_045_053_707)
+        ContractDigest(7_020_226_852_824_623_144)
     );
     assert_eq!(
         claude_harness::meta::Input::greeting().contract_digest,
-        ContractDigest(8_367_832_338_293_513_020)
+        ContractDigest(8_580_158_156_383_025_873)
     );
 }
 
@@ -45,7 +45,7 @@ fn the_public_contract_covers_what_it_imports() {
 fn the_capsule_is_greeted_with_its_own_public_signal() {
     assert_eq!(
         capsule::signal::Input::greeting().contract_digest,
-        ContractDigest(-3_614_506_294_519_479_433)
+        ContractDigest(3_201_765_465_725_208_255)
     );
 }
 

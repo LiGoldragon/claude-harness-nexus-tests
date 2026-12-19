@@ -1,7 +1,7 @@
 # Claude Harness Nexus tests
 
 The tests of the [Claude Harness Nexus](https://github.com/LiGoldragon/claude-harness-nexus)
-1.1.1, apart from its code. They run through the public surface of its crates
+1.1.6, apart from its code. They run through the public surface of its crates
 (`claude-harness-contract`, `claude-harness-nexus-wire`,
 `claude-harness-nexus`, `claude-harness-nexus-translator`), taken by git at
 the one rev the workspace pins, and through the Claude Harness package built
@@ -9,15 +9,15 @@ from that same rev. Each scenario that touches the filesystem holds a
 `Sandbox` (`src/lib.rs`): a directory of its own under the temporary
 directory, removed when the scenario ends.
 
-The pin is written in the workspace dependencies of `Cargo.toml`: `e94d048`,
-the claude-harness-nexus commit of 1.1.1, pushed to its `notion-harness`
+The pin is written in the workspace dependencies of `Cargo.toml`: `abd7ff9`,
+the claude-harness-nexus commit of 1.1.6, pushed to its `notion-harness`
 branch. The four crates are taken by git at that rev; there is no `[patch]`
-table. The shared libraries (the Capsule's contract and Loom at capsule-nexus
-`7710542`, the harness library at `1baa0d9`, signal, nexus, translator,
+table. The shared libraries (the Capsule's contract at capsule-nexus
+`e2edf14`, the Loom's library at message-nexus `2192306`, the harness library at `1baa0d9`, signal, nexus, translator,
 datom-codec) are pinned at the revs the claude-harness-nexus repository holds.
 
 A new claude-harness-nexus commit is tested by changing that rev, then
-`cargo update -p claude-harness-contract` (the lock) and `nix run
+`cargo metadata` (it re-resolves the lock for the four crates) and `nix run
 github:LiGoldragon/build-base#crate2nix -- generate` (`Cargo.nix`).
 
 ## What runs
@@ -27,18 +27,21 @@ github:LiGoldragon/build-base#crate2nix -- generate` (`Cargo.nix`).
   on another contract.
 - `tests/wire.rs`: the socket names, the Capsule's socket in a place, and the
   Matrix file's name.
-- `tests/matrix_file.rs`: the Matrix written and read, what changes beyond
-  the offsets, a file of an earlier format refused, the first Matrix created
-  only where there is none.
-- `tests/subscribers.rs`: what a subscriber is told, the newest of each
-  session alone, and a dropped subscription let go
-  (`Subscribers::subscriptions_held`).
+- `tests/matrix_file.rs`: the Matrix written and read, what a session's rows
+  tell being no change to write, a file of an earlier format refused, the
+  first Matrix created only where there is none, and no writer touching a
+  file beside the Matrix it did not stage in itself.
+- `tests/subscribers.rs`: what a subscriber is told, the newest change of
+  each session alone, and every failure.
 - `tests/daemon.rs`: the Nexus (`Claude`) answering the public and the meta
-  signal over a scripted emitter and a scripted Capsule, its loops and resets
-  read through `Claude::sessions_followed` and `Claude::resets_in_progress`;
-  and `CapsuleLane` calling a Capsule on a socket of its own.
+  signal over a scripted emitter and a scripted Capsule. What it holds is read
+  as it tells it: through its own signal (each answer, a `List`, a
+  `Subscribe`'s sessions and its stream), through what it emits and calls the
+  Capsule with, and through the Matrix file it writes; a loop that ended is
+  seen by no Follow coming after it. And `CapsuleLane` calling a Capsule on a
+  socket of its own.
 - `tests/transcript.rs` (feature `text`): Claude's transcript rows read into
-  events, and a transcript followed, waited for and found.
+  events, and a transcript followed, waited for, found and remembered.
 - `tests/minting.rs` (feature `text`): a minted session id.
 - `tests/datoms.rs` (feature `text`): the inputs and outputs of the Notion's
   "By hand", read and written as datoms.

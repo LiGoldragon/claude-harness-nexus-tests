@@ -1,5 +1,83 @@
 # Upgrades
 
+## 0.1.3 — a revision: the tests of claude-harness-nexus 1.1.6 (audit 6nbp N8)
+
+**Nothing else moves together.** The four claude-harness crates move from
+`35f2946` (1.1.5) to `abd7ff9` (1.1.6), taken by git as one repository. The
+tests of 1.1.6 cover the translator, which no longer refuses the ids opening
+`__orphan_summary__:` or `s`; it ends every task id of a notice that holds a
+status, and an end of work never started changes nothing. The greetings
+stay as 0.1.2 has them (public `7020226852824623144`, meta
+`8580158156383025873`, the Capsule `3201765465725208255`).
+
+- Four scenarios are added, from rows redacted as real transcripts write
+  them, and one is changed. `tests/transcript.rs`: work whose id begins with
+  `s` that was started is ended, its session resting with it; the end of work
+  never started changes nothing, in a session waiting, working or at rest; an
+  `__orphan_summary__` id changes nothing, and the real ids beside it end.
+  `tests/daemon.rs`: the end of work never started is told no change, and the
+  end of work kept rests the session. In `work_begun_in_the_background_starts_and_its_notice_ends_it`
+  the notice no longer carries the ids the old rule dropped. The first
+  transcript scenario of the three fails on 1.1.5 (`35f2946`), where an `s`
+  id is never ended, and the orphan one fails there too, where the marker is
+  dropped from the events; the end of never-started work passes on both, which
+  is the library's own behaviour kept.
+
+## 0.1.2 — a revision: a Follow time of zero or less is not kept; the real Loom library and Capsule 1.2.4
+
+**Nothing moves together.** The tests of claude-harness-nexus 1.1.3, 1.1.4 and 1.1.5. 1.1.3
+refuses a Follow time of zero or less (harness-nexus 1.4.0) and takes the
+Capsule 1.2.4 and the real `loom` and `message` of message-nexus. The shared
+libraries move to the code's pins: capsule-nexus `e2edf14` and message-nexus
+`2192306` (`loom`), in place of capsule-nexus `7710542`. The greetings move
+with them, and `tests/contract.rs` pins the new values.
+
+| Greeting | 0.1.1 | 0.1.2 |
+|---|---|---|
+| public socket | `-6230798714045053707` | `7020226852824623144` |
+| meta socket | `8367832338293513020` | `8580158156383025873` |
+| the Capsule, as the Nexus greets it | `-3614506294519479433` | `3201765465725208255` |
+
+- Four scenarios are added: a `Configure.FollowTime` of zero or less is
+  `Unconfigured` and changes nothing, in memory or in the file, and the time
+  kept is the one the next Follow carries (`tests/daemon.rs`); a Matrix file
+  whose Follow time is zero or less is not read, and a first one is not
+  created (`tests/matrix_file.rs`, two scenarios); the configuration tool
+  writes nothing for one (`tests/configuration.rs`).
+- Five scenarios are added for claude-harness-nexus 1.1.4 (audit 6nbp), each
+  failing on 1.1.3 and passing on 1.1.4: the first Matrix is created without
+  touching the file a Nexus stages in (`tests/matrix_file.rs`, N5); a
+  deferred reset whose Close fails keeps the pane and the session followed
+  (N1); a Resume or a HarnessReset that lands while a Resume starts its pane
+  starts nothing, and a Stop or an End that lands then has that pane closed
+  again (N6, two scenarios); a List leaves alone a pane started after it asked
+  the Capsule (N7) (`tests/daemon.rs`). `Claude::resets_in_progress` is read
+  as `Claude::in_progress`, its name in 1.1.4.
+- For claude-harness-nexus 1.1.5 (harness-nexus 1.5.0, audit 6nbp N11 and
+  N12), ten scenarios are added or changed, each failing on 1.1.4 (`bf77d2d`)
+  and passing on 1.1.5: a row writes no file, and what cannot be read again
+  writes the Matrix whole (`tests/daemon.rs`); what a session's rows tell is
+  no change beyond them (`tests/matrix_file.rs`); a Nexus that starts again
+  reads again the rows of each session, the one down included, and comes to
+  the same state (`tests/daemon.rs`, two scenarios); a List one Session
+  refuses tells its sessions as they were and reads the others anew, and a
+  List refused or unanswered tells every session as it was
+  (`tests/daemon.rs`, two scenarios); every failure reaches a subscriber
+  that has not taken the one before (`tests/daemon.rs`, and
+  `tests/subscribers.rs`, whose old expectation, the newest failure alone,
+  is fixed); a rewrite leaves alone every file beside the Matrix it did not
+  stage in (`tests/matrix_file.rs`); a transcript once found is not searched
+  for again (`tests/transcript.rs`).
+- The tests no longer read what the Nexus held for them alone:
+  `Claude::sessions_followed`, `Claude::in_progress`, `Claude::matrix`,
+  `Claude::observed` and `Subscribers::subscriptions_held` are gone from
+  1.1.5. Each scenario reads instead what the Nexus tells through its signal
+  (a `Subscribe`'s sessions, a `List`, each answer), what it emits and calls,
+  and its Matrix file; a loop that ended is seen by no Follow coming after
+  it. The scenario of a dropped subscription let go is removed: it is seen by
+  nothing the Nexus tells.
+- The four claude-harness crates are taken at `35f2946` (1.1.5).
+
 ## 0.1.1 — a revision: the claude-harness crates repinned to e94d048, the pushed 1.1.1 commit
 
 **Nothing moves together.** No test changes and no shared library moves: the

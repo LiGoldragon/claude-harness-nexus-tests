@@ -16,6 +16,22 @@ fn tool(arguments: &[&str]) -> std::process::Output {
         .expect("run the tool")
 }
 
+/// The names in a directory, in order.
+fn names(directory: &std::path::Path) -> Vec<String> {
+    let mut names: Vec<String> = std::fs::read_dir(directory)
+        .expect("the directory")
+        .map(|entry| {
+            entry
+                .expect("an entry")
+                .file_name()
+                .into_string()
+                .expect("a name")
+        })
+        .collect();
+    names.sort();
+    names
+}
+
 fn configuration() -> Configuration {
     Configuration {
         transcripts: Transcripts("/home/li/.claude/projects".into()),
@@ -37,12 +53,11 @@ fn the_file_it_writes_is_the_matrix_the_nexus_reads() {
     let matrix = MatrixFile::at(&file).read().expect("the archive");
     assert_eq!(matrix.configuration, configuration());
     assert!(matrix.sessions.0.is_empty() && matrix.resets.0.is_empty());
-    assert!(!directory
-        .join(format!(
-            "{}.next",
-            claude_harness_nexus_wire::MATRIX_FILE_NAME
-        ))
-        .exists());
+    // What it staged the file in became the file: nothing else is left.
+    assert_eq!(
+        names(directory),
+        vec![claude_harness_nexus_wire::MATRIX_FILE_NAME.to_string()]
+    );
 }
 
 #[test]
@@ -78,4 +93,24 @@ fn what_is_not_a_configuration_writes_nothing() {
     assert!(!refused.status.success());
     assert!(!file.exists());
     assert!(!tool(&[]).status.success());
+}
+
+#[test]
+fn a_follow_time_of_zero_or_less_writes_nothing() {
+    let sandbox = Sandbox::new("configuration-follow-time");
+    let directory = sandbox.path();
+    let file = directory.join(claude_harness_nexus_wire::MATRIX_FILE_NAME);
+    for time in ["0", "-1"] {
+        let output = tool(&[
+            file.to_str().expect("path"),
+            &format!("{{ /home/li/.claude/projects main {time} }}"),
+        ]);
+        assert!(!output.status.success(), "{time}: {output:?}");
+        assert!(
+            String::from_utf8_lossy(&output.stderr).contains("Follow time"),
+            "{time}: {output:?}"
+        );
+        assert!(!file.exists());
+        assert!(names(directory).is_empty());
+    }
 }

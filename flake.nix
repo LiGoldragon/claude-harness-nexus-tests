@@ -1,5 +1,5 @@
 {
-  description = "Claude Harness Nexus tests — the tests of Claude Harness Nexus 1.1.1, apart from its code";
+  description = "Claude Harness Nexus tests — the tests of Claude Harness Nexus 1.1.6, apart from its code";
 
   inputs = {
     base.url = "github:LiGoldragon/build-base";
