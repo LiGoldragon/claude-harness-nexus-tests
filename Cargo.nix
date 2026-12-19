@@ -495,7 +495,7 @@ rec {
       };
       "claude-harness-nexus-tests" = rec {
         crateName = "claude-harness-nexus-tests";
-        version = "0.1.3";
+        version = "0.1.4";
         edition = "2021";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "claude_harness_nexus_tests";

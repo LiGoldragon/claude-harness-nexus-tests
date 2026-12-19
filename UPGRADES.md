@@ -1,5 +1,32 @@
 # Upgrades
 
+## 0.1.4 — a revision: the test gaps of the bqvi audit, finding 3 (Claude)
+
+**Nothing moves together.** The code is not changed: the pin stays at
+`abd7ff9` (claude-harness-nexus 1.1.6), and every added scenario passes on it.
+The greetings stay as 0.1.2 has them (public `7020226852824623144`, meta
+`8580158156383025873`, the Capsule `3201765465725208255`). Six scenarios are
+added for what the audit named as untested.
+
+- `tests/process.rs` (new): the Nexus refusing to start, as a process of the
+  Claude Harness package given a bootstrap frame on its standard input. A
+  Matrix file whose Follow time is zero or less (`0`, `-60000`) ends the
+  process with an error naming "no configuration" and the Follow time, opens
+  no socket and leaves the file as it was; a Follow time above zero starts it,
+  and its public socket opens.
+- `tests/daemon.rs`: an End that lands while a reset starts its pane has that
+  pane closed again and the session stays gone, as the Stop of the same
+  moment already did; a List asked while a session holds a pane leaves alone
+  the pane a reset started after the List asked, though the Capsule lists
+  none; a List where one Capsule Session gives no answer (`Unanswered` or
+  `Unsubmitted`) tells its sessions as they were and reads the other
+  Session's anew, either one being the silent one; a Follow that goes
+  `Unobserved` ends the loop with the session as it was, and the next List,
+  Resume, HarnessReset and Configure.Transcripts each follows it again (every
+  other scenario ends a loop with `Unfollowed`). The scripted emitter now
+  answers a Follow with what the test sends or with `Unobserved`
+  (`Answers`).
+
 ## 0.1.3 — a revision: the tests of claude-harness-nexus 1.1.6 (audit 6nbp N8)
 
 **Nothing else moves together.** The four claude-harness crates move from

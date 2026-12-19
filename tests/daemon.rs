@@ -34,12 +34,40 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 /// An emitter that answers from a script and keeps what it was asked. A
-/// Follow is answered when the test sends its answer, and a Follow whose
-/// sender is gone is unobserved.
+/// Follow is answered when the test sends its answer, or its being
+/// unobserved, and a Follow whose sender is gone is unobserved.
 struct Emitting {
     asked: Mutex<Vec<Emission>>,
     mints: Mutex<VecDeque<Result<Outcome, Unobserved>>>,
-    follows: Mutex<Receiver<Following_Data>>,
+    follows: Mutex<Receiver<Result<Following_Data, Unobserved>>>,
+}
+
+/// Where a test sends the answer to the Follow outstanding: what the
+/// translator followed, or that the Follow was unobserved.
+struct Answers(Sender<Result<Following_Data, Unobserved>>);
+
+impl Answers {
+    /// The channel a Follow is answered on, and the end the emitter waits at.
+    fn opened() -> (Self, Receiver<Result<Following_Data, Unobserved>>) {
+        let (answers, follows) = channel();
+        (Self(answers), follows)
+    }
+
+    fn send(
+        &self,
+        followed: Following_Data,
+    ) -> Result<(), std::sync::mpsc::SendError<Result<Following_Data, Unobserved>>> {
+        self.0.send(Ok(followed))
+    }
+
+    /// The outstanding Follow is unobserved, as a Follow that was not
+    /// submitted or not answered is.
+    fn unobserved(
+        &self,
+        unobserved: Unobserved,
+    ) -> Result<(), std::sync::mpsc::SendError<Result<Following_Data, Unobserved>>> {
+        self.0.send(Err(unobserved))
+    }
 }
 
 /// The script, handed to the Nexus as its emitter.
@@ -52,7 +80,7 @@ impl Emitter for ScriptedEmitter {
         if let Emission::Follow(_) = emission {
             let follows = script.follows.lock().unwrap();
             return match follows.recv() {
-                Ok(followed) => Ok(Outcome::Following(followed)),
+                Ok(answered) => answered.map(Outcome::Following),
                 Err(_) => Err(Unobserved::Unanswered),
             };
         }
@@ -152,7 +180,7 @@ struct Fixture {
     claude: Nexus,
     emitting: Arc<Emitting>,
     capsule: Arc<Capsule>,
-    followed: Sender<Following_Data>,
+    followed: Answers,
     sandbox: Sandbox,
 }
 
@@ -240,7 +268,7 @@ fn fixture_over(
     answers: Vec<Result<CapsuleOutput, Unobserved>>,
 ) -> Fixture {
     let sandbox = Sandbox::new(&format!("daemon-{label}"));
-    let (followed, follows) = channel();
+    let (followed, follows) = Answers::opened();
     let emitting = Arc::new(Emitting {
         asked: Mutex::new(Vec::new()),
         mints: Mutex::new(mints.into()),
@@ -1066,6 +1094,41 @@ fn a_stop_that_lands_while_a_reset_starts_its_pane_has_that_pane_closed_again() 
 }
 
 #[test]
+fn an_end_that_lands_while_a_reset_starts_its_pane_has_that_pane_closed_again_and_the_session_stays_gone(
+) {
+    let fixture = started_fixture(
+        "reset-starting-ended",
+        vec![closed(), started("4"), closed()],
+    );
+    let release = fixture.capsule.hold(2);
+    let reset = resetting(&fixture);
+    eventually("the reset's Start", || fixture.capsule.asked().len() == 3);
+    // Between its Close and its Start the session has no pane: the End
+    // closes nothing, and the session leaves.
+    assert_eq!(pane_of(&fixture, "s1"), None);
+    assert_eq!(
+        Input::End(session("s1")).answer(&fixture.claude),
+        Output::Ended
+    );
+    assert_eq!(fixture.capsule.asked().len(), 3);
+    assert!(observed(&fixture).is_empty());
+    release.send(()).unwrap();
+    assert_eq!(reset.join().unwrap(), Output::Reset);
+    // The pane the reset started is closed again, and is not kept by a
+    // session that is gone: it is not asked for, followed, or written.
+    assert_eq!(fixture.capsule.asked()[3], CapsuleInput::Close(pane("4")));
+    assert_eq!(fixture.capsule.asked().len(), 4);
+    assert!(observed(&fixture).is_empty());
+    assert!(written(&fixture).sessions.0.is_empty());
+    assert!(written(&fixture).resets.0.is_empty());
+    assert_eq!(
+        Input::Resume(session("s1")).answer(&fixture.claude),
+        Output::Unknown
+    );
+    follows_settled(&fixture, 1);
+}
+
+#[test]
 fn a_harness_reset_or_a_resume_that_lands_while_a_reset_is_in_progress_starts_nothing() {
     let fixture = started_fixture("reset-in-progress", vec![closed(), started("4")]);
     let closing = fixture.capsule.hold(1);
@@ -1389,6 +1452,45 @@ fn a_list_leaves_alone_a_pane_started_after_it_asked_the_capsule() {
 }
 
 #[test]
+fn a_list_leaves_alone_the_pane_a_reset_started_after_it_asked_the_capsule() {
+    // The List is asked while the session holds pane 3, and is held. The
+    // reset closes pane 3 and starts pane 4 meanwhile, which the Capsule
+    // answers before the List it was asked first.
+    let fixture = started_fixture(
+        "list-reset-raced",
+        vec![closed(), started("4"), Ok(CapsuleOutput::Listed(vec![]))],
+    );
+    let release = fixture.capsule.hold(1);
+    let claude = fixture.claude.clone();
+    let list = std::thread::spawn(move || Input::List.answer(&claude));
+    eventually("the List asked", || fixture.capsule.asked().len() == 2);
+    assert_eq!(
+        fixture.capsule.asked()[1],
+        CapsuleInput::List(Session("main".into()))
+    );
+    assert_eq!(
+        Input::HarnessReset(session("s1")).answer(&fixture.claude),
+        Output::Reset
+    );
+    assert_eq!(pane_of(&fixture, "s1"), Some(pane("4")));
+    release.send(()).unwrap();
+    let Output::Listed(listed) = list.join().unwrap() else {
+        panic!("a list");
+    };
+    // The Capsule lists neither pane 3 nor pane 4. Pane 3 was held when it
+    // was asked, but it is not held now; pane 4 was not held then: the
+    // session keeps the pane it runs.
+    assert_eq!(listed[0].pane_option, Some(pane("4")));
+    assert_eq!(pane_of(&fixture, "s1"), Some(pane("4")));
+    assert_eq!(fixture.capsule.asked().len(), 4);
+    eventually("its Follow after the reset", || {
+        fixture.emitting.follows().len() == 2
+    });
+    follows_settled(&fixture, 2);
+    assert_eq!(written_sessions(&fixture), observed(&fixture));
+}
+
+#[test]
 fn a_list_the_capsule_refuses_or_leaves_unanswered_tells_every_session_as_it_was() {
     let fixture = started_fixture(
         "list-refused",
@@ -1464,6 +1566,71 @@ fn a_list_where_one_session_refuses_tells_its_sessions_as_they_were_and_reads_th
 }
 
 #[test]
+fn a_list_where_one_session_gives_no_answer_tells_its_sessions_as_they_were_and_reads_the_others_anew(
+) {
+    let side = |number: &str| Pane {
+        session: Session("side".into()),
+        pane_id: PaneId(number.into()),
+    };
+    // The Capsule is asked for the Session configured first, then for each
+    // other a pane is kept in; each answers for its own panes alone.
+    for (silent, answers, expected) in [
+        (
+            "main",
+            vec![
+                Err(Unobserved::Unanswered),
+                Ok(CapsuleOutput::Listed(vec![])),
+            ],
+            vec![("in-main", Some(pane("3"))), ("in-side", None)],
+        ),
+        (
+            "side",
+            vec![
+                Ok(CapsuleOutput::Listed(vec![])),
+                Err(Unobserved::Unsubmitted),
+            ],
+            vec![("in-main", None), ("in-side", Some(side("9")))],
+        ),
+    ] {
+        let fixture = fixture("list-one-silent", vec![], answers);
+        for (id, pane) in [("in-main", pane("3")), ("in-side", side("9"))] {
+            Input::Adopt(Adopt_Data {
+                session_id: session(id),
+                thread_name: thread_name(),
+                model: opus(),
+                directory: Directory("/work".into()),
+                pane_option: Some(pane),
+            })
+            .answer(&fixture.claude);
+        }
+        eventually("both Follows", || fixture.emitting.follows().len() == 2);
+        let Output::Listed(listed) = Input::List.answer(&fixture.claude) else {
+            panic!("a list, whatever one Session answers: {silent}");
+        };
+        assert_eq!(
+            fixture.capsule.asked(),
+            vec![
+                CapsuleInput::List(Session("main".into())),
+                CapsuleInput::List(Session("side".into())),
+            ]
+        );
+        // The Session that gave no answer has its session as it was, up and
+        // in its pane; the other lists none of the panes it holds, so its
+        // session is down.
+        assert_eq!(
+            listed
+                .iter()
+                .map(|observed| (observed.session_id.0.as_str(), observed.pane_option.clone()))
+                .collect::<Vec<_>>(),
+            expected,
+            "{silent} gave no answer"
+        );
+        assert_eq!(listed, observed(&fixture));
+        assert_eq!(written_sessions(&fixture), listed);
+    }
+}
+
+#[test]
 fn a_follow_that_could_not_be_read_ends_the_loop_and_a_list_sets_it_going_again() {
     let fixture = started_fixture(
         "refollow",
@@ -1531,6 +1698,83 @@ fn a_follow_that_ended_is_emitted_again_by_an_input_or_a_configuration_that_conc
     );
     eventually("its Follow after the HarnessReset", || {
         fixture.emitting.follows().len() == 5
+    });
+    fixture
+        .followed
+        .send(events(vec![Event::TurnEnded], 20))
+        .unwrap();
+    eventually("the reset", || pane_of(&fixture, "s1") == Some(pane("4")));
+    assert!(written(&fixture).resets.0.is_empty());
+}
+
+/// Waits until the session's loop has ended on a Follow that was not
+/// observed, then that nothing more is emitted on its own.
+fn unobserved_and_quiet(fixture: &Fixture, unobserved: Unobserved, follows: usize) {
+    fixture.followed.unobserved(unobserved).unwrap();
+    follows_settled(fixture, follows);
+}
+
+#[test]
+fn a_follow_that_went_unobserved_ends_the_loop_and_is_emitted_again_by_the_next_list_resume_harness_reset_or_configure(
+) {
+    let fixture = started_fixture(
+        "refollow-unobserved",
+        vec![
+            Ok(CapsuleOutput::Listed(vec![known("3")])),
+            closed(),
+            started("4"),
+        ],
+    );
+    // The loop ends, and the session is as it was: up, in its pane.
+    unobserved_and_quiet(&fixture, Unobserved::Unanswered, 1);
+    assert_eq!(pane_of(&fixture, "s1"), Some(pane("3")));
+    assert_eq!(state_of(&fixture, "s1"), Some(State::Dry));
+    // A List sets it going again, from where it was read to.
+    let Output::Listed(listed) = Input::List.answer(&fixture.claude) else {
+        panic!("a list");
+    };
+    assert_eq!(listed[0].pane_option, Some(pane("3")));
+    eventually("its Follow after the List", || {
+        fixture.emitting.follows().len() == 2
+    });
+    fixture
+        .followed
+        .send(events(vec![Event::PromptSubmitted], 10))
+        .unwrap();
+    eventually("its next Follow", || fixture.emitting.follows().len() == 3);
+    // A Resume of a session up starts nothing, and follows it again.
+    unobserved_and_quiet(&fixture, Unobserved::Unsubmitted, 3);
+    assert_eq!(
+        Input::Resume(session("s1")).answer(&fixture.claude),
+        Output::Resumed
+    );
+    eventually("its Follow after the Resume", || {
+        fixture.emitting.follows().len() == 4
+    });
+    assert_eq!(fixture.emitting.follows()[3].offset, Offset(10));
+    assert_eq!(fixture.capsule.asked().len(), 2);
+    // New transcripts are followed.
+    unobserved_and_quiet(&fixture, Unobserved::Unanswered, 4);
+    claude_harness::meta::Answerable::answer(
+        &claude_harness::meta::Input::Configure(Set::Transcripts(Transcripts("/elsewhere".into()))),
+        &fixture.claude,
+    );
+    eventually("its Follow after the Configure", || {
+        fixture.emitting.follows().len() == 5
+    });
+    assert_eq!(
+        fixture.emitting.follows()[4].transcripts,
+        Transcripts("/elsewhere".into())
+    );
+    // A HarnessReset of a session that works waits for its next Rested,
+    // which its Follow, emitted again, reads.
+    unobserved_and_quiet(&fixture, Unobserved::Unsubmitted, 5);
+    assert_eq!(
+        Input::HarnessReset(session("s1")).answer(&fixture.claude),
+        Output::Reset
+    );
+    eventually("its Follow after the HarnessReset", || {
+        fixture.emitting.follows().len() == 6
     });
     fixture
         .followed
@@ -1888,8 +2132,8 @@ fn a_pane_is_started_in_the_session_configured_at_the_time() {
 
 /// A second Nexus over the Matrix the first one's file holds, its Capsule
 /// the first one's, its emitter a script of its own.
-fn started_again(fixture: &Fixture) -> (Nexus, Arc<Emitting>, Sender<Following_Data>) {
-    let (followed, follows) = channel();
+fn started_again(fixture: &Fixture) -> (Nexus, Arc<Emitting>, Answers) {
+    let (followed, follows) = Answers::opened();
     let again = Arc::new(Emitting {
         asked: Mutex::new(Vec::new()),
         mints: Mutex::new(VecDeque::new()),

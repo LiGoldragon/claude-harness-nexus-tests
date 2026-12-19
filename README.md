@@ -40,6 +40,9 @@ github:LiGoldragon/build-base#crate2nix -- generate` (`Cargo.nix`).
   Capsule with, and through the Matrix file it writes; a loop that ended is
   seen by no Follow coming after it. And `CapsuleLane` calling a Capsule on a
   socket of its own.
+- `tests/process.rs`: the Nexus as a process of the Claude Harness package,
+  started with a bootstrap frame on its standard input: it does not start on a
+  Matrix whose Follow time is zero or less, and opens no socket.
 - `tests/transcript.rs` (feature `text`): Claude's transcript rows read into
   events, and a transcript followed, waited for, found and remembered.
 - `tests/minting.rs` (feature `text`): a minted session id.
