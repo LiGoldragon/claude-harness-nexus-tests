@@ -1,5 +1,19 @@
 # Upgrades
 
+## 0.1.6 — a revision: the tests ready for claude-harness-nexus 1.1.8 (Capsule 1.2.5, message-nexus 78a777c (Message Nexus 0.2.0; message 0.1.0, loom 1.2.0))
+
+**Nothing moves together** but the code under test, claude-harness-nexus
+1.1.8. The greetings stay as 0.1.5 has them (public `7020226852824623144`,
+meta `8580158156383025873`, the Capsule `3201765465725208255`). No scenario
+is changed or added.
+
+- **Pins.** The workspace pin of the four claude-harness-nexus crates is
+  `f5c8b02` (claude-harness-nexus 1.1.8, Claude 1.1.8), was `2d36904`. The
+  tests' own capsule-contract is repinned to capsule-nexus `e536d5d` (1.2.5,
+  was `e2edf14`), and `loom` to message-nexus `78a777c` (Message Nexus 0.2.0;
+  message 0.1.0, loom 1.2.0; was `2192306`); the other pins are unchanged.
+  `Cargo.lock` and `Cargo.nix` are regenerated.
+
 ## 0.1.5 — a revision: the tests of claude-harness-nexus 1.1.7 (harness-nexus 1.6.0, what Claude's transcript tells)
 
 **Nothing moves together** but the code under test, claude-harness-nexus
